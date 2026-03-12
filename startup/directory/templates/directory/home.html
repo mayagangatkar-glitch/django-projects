@@ -1,0 +1,354 @@
+{% extends 'directory/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #0f172a;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+        background: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1500&q=80")
+            center/cover no-repeat;
+        padding: 120px 20px;
+        text-align: center;
+        border-radius: 20px;
+        margin-top: 40px;
+        box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        animation: fadeIn 1.4s ease;
+    }
+    @keyframes fadeIn {
+        from {opacity:0; transform:translateY(20px);}
+        to {opacity:1;}
+    }
+
+    .hero-section h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: #fff;
+        text-shadow: 0 0 10px #000;
+    }
+
+    .hero-section p {
+        font-size: 1.3rem;
+        opacity: 0.9;
+        color: #f1f5f9;
+        margin-top: 10px;
+        text-shadow: 0 0 10px #000;
+    }
+
+    .btn-custom {
+        margin-top: 20px;
+        padding: 14px 40px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 40px;
+        background: linear-gradient(135deg, #6366f1, #3b82f6);
+        border: none;
+        color: white;
+        transition: 0.4s;
+    }
+
+    .btn-custom:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #818cf8, #60a5fa);
+    }
+
+    /* QUOTE SECTION */
+    .quote-box {
+        margin-top: 50px;
+        background: rgba(255,255,255,0.05);
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .quote-box h2 {
+        font-size: 1.8rem;
+        color: #c7d2fe;
+        font-weight: 600;
+    }
+
+    /* FEATURES */
+    .features {
+        margin-top: 70px;
+        text-align: center;
+    }
+
+    .features h2 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        font-weight: 700;
+        color: #a5b4fc;
+    }
+
+    .feature-card {
+        background: rgba(255,255,255,0.05);
+        padding: 25px;
+        border-radius: 20px;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255,255,255,0.1);
+    }
+
+    .feature-card img {
+        width: 100%;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    /* FOOTER */
+    footer {
+        margin-top: 80px;
+        background: rgba(255,255,255,0.05);
+        padding: 40px 0;
+        text-align: center;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+    }
+
+    /* AI BUTTON ANIMATION */
+    @keyframes pulseGlow {
+        0% { box-shadow: 0 0 12px rgba(99,102,241,0.6); }
+        50% { box-shadow: 0 0 28px rgba(99,102,241,1); }
+        100% { box-shadow: 0 0 12px rgba(99,102,241,0.6); }
+    }
+</style>
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+        <h1>Mysuru Startup Directory 🚀</h1>
+        <p>Discover the most innovative startups shaping Mysuru’s future.</p>
+
+        <a href="{% url 'startup_list' %}" class="btn btn-custom">
+            Explore Startups →
+        </a>
+    </div>
+
+    <!-- QUOTE SECTION -->
+    <div class="quote-box mt-5">
+        <h2>“Every big idea begins with a small start. Build boldly, dream deeply.”</h2>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="features">
+        <h2>Why Mysuru Startups Stand Out</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1556761175-129418cb2dfe?auto=format&fit=crop&w=900&q=80">
+                    <h4>Innovation Hub</h4>
+                    <p>Mysuru is rising fast as a modern tech and startup innovation zone.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80">
+                    <h4>Skilled Talent</h4>
+                    <p>Backed by top universities and exceptional young talent.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1485217988980-11786ced9454?auto=format&fit=crop&w=900&q=80">
+                    <h4>Strong Ecosystem</h4>
+                    <p>Supportive community, thriving tech culture, and fast growth.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- FOOTER SECTION -->
+<footer>
+    <h3 style="font-weight:700; color:#c7d2fe; margin-bottom:10px;">
+        Contact Us
+    </h3>
+
+    <p style="font-size: 1.1rem; opacity: 0.85;">
+        📧 Email: support@mysurustartups.com
+    </p>
+
+    <p style="font-size: 1.1rem; opacity: 0.85;">
+        📞 Phone: +91 98765 43210
+    </p>
+
+    <!-- Social Icons -->
+    <div style="margin-top: 20px;">
+        <a href="#" style="margin: 0 12px; color: #a5b4fc; font-size: 30px;">
+            <i class="bi bi-instagram"></i>
+        </a>
+        <a href="#" style="margin: 0 12px; color: #a5b4fc; font-size: 30px;">
+            <i class="bi bi-linkedin"></i>
+        </a>
+        <a href="#" style="margin: 0 12px; color: #a5b4fc; font-size: 30px;">
+            <i class="bi bi-twitter"></i>
+        </a>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.6;">
+        © 2025 Mysuru Startup Directory — All Rights Reserved.
+    </p>
+</footer>
+
+
+<!-- AI FLOATING BUTTON -->
+<div id="ai-button" 
+     style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6366f1, #3b82f6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(99,102,241,0.7);
+        animation: pulseGlow 2s infinite;
+        z-index: 9999;
+     ">
+    <i class="bi bi-robot" style="font-size: 32px; color:white;"></i>
+</div>
+
+<!-- AI CHAT POPUP -->
+<div id="ai-popup"
+     style="
+        position: fixed;
+        bottom: 120px;
+        right: 30px;
+        width: 350px;
+        background: #0f172a;
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 0 25px rgba(0,0,0,0.5);
+        padding: 20px;
+        display: none;
+        z-index: 9998;
+     ">
+
+    <h4 style="color:#c7d2fe; margin-bottom:10px;">🤖 AI Assistant</h4>
+    <p style="font-size: 14px; opacity: 0.8;">
+        Ask me anything about startups, founders, locations, and recommendations!
+    </p>
+
+    <!-- Messages -->
+    <div id="ai-chat-box" 
+         style="
+            margin-top: 15px;
+            height: 200px;
+            overflow-y: auto;
+            background:#1e293b;
+            border-radius:10px;
+            padding:10px;
+         ">
+    </div>
+
+    <!-- Input -->
+    <div style="display:flex; gap:6px; margin-top:10px;">
+        <input id="ai-input" type="text"
+               placeholder="Type your question..."
+               style="flex:1; padding:8px; background:#111827; border:1px solid #374151; color:white; border-radius:8px;">
+        <button id="ai-send"
+                style="padding:10px 14px; background:#3b82f6; border:none; color:white; border-radius:8px;">
+            ➤
+        </button>
+    </div>
+
+</div>
+
+<!-- AI LOGIC SCRIPT -->
+<script>
+const aiBtn = document.getElementById("ai-button");
+const aiPopup = document.getElementById("ai-popup");
+const aiBox = document.getElementById("ai-chat-box");
+const aiInput = document.getElementById("ai-input");
+const aiSend = document.getElementById("ai-send");
+
+// Toggle Popup
+aiBtn.onclick = () => {
+    aiPopup.style.display = aiPopup.style.display === "none" ? "block" : "none";
+};
+
+// Fake AI Response Generator
+function aiReply(userMsg) {
+    userMsg = userMsg.toLowerCase();
+
+    if (userMsg.includes("top startups"))
+        return "Here are some trending startups: Arvo Ventures, StellarRCM, Codexo, etc.";
+
+    if (userMsg.includes("mysuru"))
+        return "Mysuru is becoming Karnataka’s next tech hub with strong SaaS and healthcare startups.";
+
+    if (userMsg.includes("founder"))
+        return "Founders are the backbone of any startup. Ask me about any specific startup!";
+
+    if (userMsg.includes("domain"))
+        return "Popular domains: AI, SaaS, HealthTech, EdTech, FinTech, and more.";
+
+    return "Great question! I can help you explore startups, founders, and recommendations. Try asking: 'Top Startups in Mysuru'";
+}
+
+// Send message
+aiSend.onclick = sendMessage;
+aiInput.addEventListener("keypress", function(e){ if(e.key === "Enter") sendMessage(); });
+
+function sendMessage(){
+    let text = aiInput.value.trim();
+    if (!text) return;
+
+    // User message bubble
+    aiBox.innerHTML += `
+        <div style="text-align:right;">
+            <div style="display:inline-block; background:#3b82f6; padding:8px 14px; border-radius:10px; margin:3px;">
+                ${text}
+            </div>
+        </div>
+    `;
+
+    aiInput.value = "";
+
+    // AI reply
+    setTimeout(() => {
+        const reply = aiReply(text);
+        aiBox.innerHTML += `
+            <div style="text-align:left;">
+                <div style="display:inline-block; background:#1e293b; padding:8px 14px; border-radius:10px; margin:3px; color:#c7d2fe;">
+                    ${reply}
+                </div>
+            </div>
+        `;
+        aiBox.scrollTop = aiBox.scrollHeight;
+    }, 700);
+}
+</script>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+{% endblock %}

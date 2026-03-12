@@ -1,0 +1,208 @@
+{% extends 'directory/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+/* ==================== GLOBAL ==================== */
+body {
+    background: #0f172a;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+.section {
+    background: #111c36;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 25px;
+}
+
+/* ==================== CHIPS ==================== */
+.chip {
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #1e293b;
+    margin: 5px;
+    cursor: pointer;
+    display: inline-block;
+    color: #fff;
+    border: 1px solid #334155;
+    transition: 0.3s;
+}
+
+.chip:hover {
+    transform: scale(1.09);
+    background: #374151;
+}
+
+.chip.active {
+    background: #3b82f6;
+    border-color: #60a5fa;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+    background: rgba(30, 41, 59, 0.9);  /* brighter & glassy */
+    border-radius: 20px;
+    padding: 25px;
+    margin: 16px 0;
+    transition: 0.35s ease;
+    cursor: pointer;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    backdrop-filter: blur(6px);
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+    background: rgba(51, 65, 85, 0.95);
+    box-shadow: 0px 8px 25px rgba(148, 163, 184, 0.25);
+}
+
+.card h3 {
+    color: #c7d2fe;
+    font-weight: 700;
+    font-size: 1.35rem;
+}
+
+.card p {
+    color: #f1f5f9;
+    font-size: 16px;
+    margin: 6px 0;
+}
+
+/* ==================== FORM ==================== */
+#search {
+    padding: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 10px;
+}
+
+#sortSelect {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px;
+}
+</style>
+
+<div class="container section">
+
+    <h1 class="mb-3">🔍 Explore Startups</h1>
+    <p class="text-gray-300">Search, filter & explore startups from Mysuru & Karnataka.</p>
+
+    <!-- Search -->
+    <input id="search" type="text" placeholder="Search startups or founders..." class="form-control mb-4">
+
+    <!-- Chips -->
+    <div id="chipContainer">
+        <span class="chip active" data-domain="All">All</span>
+
+        {% for d in domains %}
+        <span class="chip" data-domain="{{ d.name }}">{{ d.name }}</span>
+        {% endfor %}
+
+        {% for c in cities %}
+        <span class="chip" data-city="{{ c.name }}">{{ c.name }}</span>
+        {% endfor %}
+    </div>
+
+    <!-- Sort select -->
+    <select id="sortSelect" class="form-select mt-4" style="max-width:250px;">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+    </select>
+
+    <!-- Startup List -->
+    <div id="startupList" class="mt-4"></div>
+
+</div>
+
+<script>
+/* ==================== LOAD STARTUPS ==================== */
+const startups = JSON.parse(`{{ startups_json|safe }}`.replace(/&quot;/g,'"'));
+
+let activeDomain = "All";
+let activeCity = null;
+
+const list = document.getElementById("startupList");
+
+/* ==================== RENDER LIST ==================== */
+function render() {
+    let filtered = startups;
+
+    // DOMAIN FILTER
+    if (activeDomain !== "All") {
+        filtered = filtered.filter(s => s.domain === activeDomain);
+    }
+
+    // CITY FILTER
+    if (activeCity) {
+        filtered = filtered.filter(s => s.city === activeCity);
+    }
+
+    // SEARCH FILTER
+    const term = document.getElementById("search").value.toLowerCase();
+    filtered = filtered.filter(s =>
+        s.name.toLowerCase().includes(term) ||
+        s.founders.toLowerCase().includes(term)
+    );
+
+    // SORTING
+    const sort = document.getElementById("sortSelect").value;
+
+    if (sort === "newest") filtered.sort((a,b)=> b.year - a.year);
+    if (sort === "oldest") filtered.sort((a,b)=> a.year - b.year);
+    if (sort === "az") filtered.sort((a,b)=> a.name.localeCompare(b.name));
+    if (sort === "za") filtered.sort((a,b)=> b.name.localeCompare(a.name));
+
+    // CLEAR LIST
+    list.innerHTML = "";
+
+    // RENDER STARTUP CARDS
+    filtered.forEach(s => {
+        list.innerHTML += `
+            <a href="/startups/${s.id}/" style="text-decoration:none;color:white;">
+                <div class="card">
+                    <h3>🏢 ${s.name}</h3>
+                    <p>📌 <b>Domain:</b> ${s.domain}</p>
+                    <p>🌍 <b>City:</b> ${s.city}</p>
+                    <p>📅 <b>Founded:</b> ${s.year}</p>
+                    <p>👤 <b>Founders:</b> ${s.founders}</p>
+                </div>
+            </a>
+        `;
+    });
+}
+
+/* ==================== EVENTS ==================== */
+document.getElementById("search").onkeyup = render;
+document.getElementById("sortSelect").onchange = render;
+
+/* CHIP CLICK */
+document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+
+        if (chip.dataset.domain) {
+            activeDomain = chip.dataset.domain;
+            activeCity = null;
+        }
+        if (chip.dataset.city) {
+            activeCity = chip.dataset.city;
+            activeDomain = "All";
+        }
+        render();
+    });
+});
+
+/* INITIAL RENDER */
+render();
+</script>
+
+{% endblock %}

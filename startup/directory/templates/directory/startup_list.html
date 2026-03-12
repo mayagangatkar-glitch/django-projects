@@ -1,0 +1,130 @@
+{% extends 'directory/base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #0f172a;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .title {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: #a5b4fc;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Grid Layout */
+    .startup-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    /* Startup Card */
+    .startup-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        transition: 0.4s;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: slideUp 0.8s ease forwards;
+    }
+
+    .startup-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255,255,255,0.12);
+        box-shadow: 0px 0px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .startup-card h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+        animation: fadeIn 1s;
+    }
+
+    .startup-card p {
+        margin: 5px 0;
+        opacity: 0.9;
+        animation: fadeIn 1.4s;
+    }
+
+    /* Button */
+    .btn-view {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #6366f1, #3b82f6);
+        border-radius: 30px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        animation: fadeIn 1.6s;
+    }
+
+    .btn-view:hover {
+        transform: scale(1.07);
+        background: linear-gradient(135deg, #818cf8, #60a5fa);
+        box-shadow: 0px 0px 12px rgba(255, 255, 255, 0.3);
+    }
+
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+        0% {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0px);
+        }
+    }
+
+</style>
+
+<h1 class="title">🚀 All Startups in Mysuru</h1>
+
+<div class="startup-grid">
+
+    {% for s in startups %}
+    <div class="startup-card" style="animation-delay: {{ forloop.counter0|add:0.1 }}s">
+
+        <h3>🏢 {{ s.name }}</h3>
+
+        <p><strong>📌 Domain:</strong> {{ s.domain }}</p>
+        <p><strong>🌍 City:</strong> {{ s.location }}</p>
+
+        <p><strong>🗓 Founded:</strong> {{ s.founded_year }}</p>
+
+        <p>
+            <strong>👨‍💼 Founders:</strong>
+            {% for f in s.founders.all %}
+                {{ f.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+
+        <a href="{% url 'startup_detail' s.id %}" class="btn-view">View Details →</a>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
